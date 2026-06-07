@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEMDost — Making STEM Approachable for Every Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0F2044;
+    --blue: #1B4FD8;
+    --sky: #3B82F6;
+    --teal: #0D9488;
+    --amber: #F59E0B;
+    --coral: #F97316;
+    --rose: #E11D48;
+    --cream: #FAFAF5;
+    --white: #ffffff;
+    --text: #0F2044;
+    --muted: #64748B;
+    --ff-display: 'Fraunces', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(15,32,68,0.97);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--amber);
+    color: var(--navy) !important;
+    padding: 0.5rem 1.3rem;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    transition: transform 0.2s, background 0.2s !important;
+  }
+  .nav-cta:hover { background: #FCD34D !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(27,79,216,0.25) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(13,148,136,0.2) 0%, transparent 45%),
+      radial-gradient(circle at 60% 85%, rgba(245,158,11,0.15) 0%, transparent 40%);
+  }
+  .hero-dots {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 6rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.4);
+    color: var(--amber);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before { content: '✦'; font-size: 0.6rem; }
+  .hero-h1 {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: clamp(3rem, 4.5vw, 4.8rem);
+    line-height: 1.0;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    margin-bottom: 1.6rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(245,158,11,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,158,11,0.5); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--amber); }
+  .stat-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; font-weight: 500; margin-top: 0.25rem; letter-spacing: 0.05em; }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    padding: 8rem 4rem 6rem 2rem;
+  }
+  .hero-visual {
+    position: relative; width: 380px; height: 420px;
+  }
+  .hero-card {
+    position: absolute;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.4rem 1.6rem;
+  }
+  .hc-1 { top: 0; left: 20px; right: 0; animation: floatA 6s ease-in-out infinite; }
+  .hc-2 { bottom: 60px; left: 0; right: 60px; animation: floatB 7s ease-in-out infinite; }
+  .hc-3 { bottom: 0; right: 0; width: 150px; animation: floatC 5s ease-in-out infinite; }
+  .hc-emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+  .hc-title { color: var(--amber); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .hc-text { color: rgba(255,255,255,0.8); font-size: 0.85rem; line-height: 1.5; font-weight: 300; }
+  .hc-badge {
+    display: inline-block; background: rgba(13,148,136,0.3); border: 1px solid rgba(13,148,136,0.5);
+    color: #5EEAD4; padding: 0.2rem 0.6rem; border-radius: 100px; font-size: 0.7rem; font-weight: 600; margin-top: 0.5rem;
+  }
+
+  @keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+  @keyframes floatC { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 5rem; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.75rem;
+  }
+  .section-h2 {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .section-h2 em { font-style: italic; color: var(--blue); }
+  .section-lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 580px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+    height: 480px;
+  }
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0; right: 60px; bottom: 60px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--teal) 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 180px; height: 180px;
+    background: var(--amber);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 0.3rem;
+    box-shadow: 0 20px 50px rgba(245,158,11,0.3);
+  }
+  .about-img-accent .big-num {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 2.8rem;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .about-img-accent .big-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .about-text { }
+  .about-text .section-lead { margin-bottom: 2rem; }
+  .about-pillars {
+    display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;
+  }
+  .pillar {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--cream);
+    border-radius: 12px;
+    border-left: 3px solid var(--blue);
+    transition: transform 0.2s;
+  }
+  .pillar:hover { transform: translateX(4px); }
+  .pillar-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .pillar-title { font-weight: 700; font-size: 0.9rem; color: var(--navy); margin-bottom: 0.2rem; }
+  .pillar-text { font-size: 0.85rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--navy); position: relative; overflow: hidden; }
+  .how::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .how .section-tag { color: var(--amber); }
+  .how .section-h2 { color: var(--white); }
+  .how .section-h2 em { color: var(--amber); }
+  .how .section-lead { color: rgba(255,255,255,0.6); }
+  .how-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .how-step {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .how-step:hover { background: rgba(255,255,255,0.09); border-color: rgba(245,158,11,0.4); }
+  .step-num {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: rgba(255,255,255,0.08);
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    pointer-events: none;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .step-title { font-weight: 700; color: var(--white); font-size: 1rem; margin-bottom: 0.5rem; }
+  .step-text { color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.6; font-weight: 300; }
+  .step-badge {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .badge-amber { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-teal { background: rgba(13,148,136,0.2); color: #5EEAD4; border: 1px solid rgba(13,148,136,0.3); }
+  .badge-blue { background: rgba(59,130,246,0.2); color: #93C5FD; border: 1px solid rgba(59,130,246,0.3); }
+  .badge-rose { background: rgba(225,29,72,0.2); color: #FDA4AF; border: 1px solid rgba(225,29,72,0.3); }
+
+  /* ── IMPACT ── */
+  .impact { background: var(--cream); }
+  .impact-inner { max-width: 1200px; margin: 0 auto; }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .impact-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 4px solid transparent;
+  }
+  .impact-card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(0,0,0,0.1); }
+  .impact-card:nth-child(1) { border-top-color: var(--blue); }
+  .impact-card:nth-child(2) { border-top-color: var(--teal); }
+  .impact-card:nth-child(3) { border-top-color: var(--amber); }
+  .impact-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .impact-num {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .impact-label { font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: 0.5rem; }
+  .impact-text { color: var(--muted); font-size: 0.85rem; line-height: 1.6; font-weight: 300; }
+
+  /* ── GET INVOLVED ── */
+  .involve {
+    background: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .involve::after {
+    content: 'STEM';
+    position: absolute;
+    right: -2rem; bottom: -3rem;
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 14rem;
+    color: rgba(15,32,68,0.04);
+    pointer-events: none;
+    line-height: 1;
+    letter-spacing: -8px;
+  }
+  .involve-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .involve-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .involve-card {
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .involve-card:hover { transform: translateY(-4px); }
+  .ic-volunteer { background: linear-gradient(135deg, #1B4FD8 0%, #0D9488 100%); }
+  .ic-partner { background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%); }
+  .ic-donate { background: linear-gradient(135deg, #E11D48 0%, #9333EA 100%); }
+  .ic-school { background: linear-gradient(135deg, #0F2044 0%, #1B4FD8 100%); }
+  .involve-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .involve-card::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -20px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .ic-icon { font-size: 2.2rem; margin-bottom: 1.2rem; position: relative; z-index: 1; }
+  .ic-title { font-weight: 800; font-size: 1.3rem; color: var(--white); margin-bottom: 0.5rem; position: relative; z-index: 1; }
+  .ic-text { color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.6; font-weight: 300; position: relative; z-index: 1; }
+  .ic-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.2rem;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    position: relative; z-index: 1;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .ic-link:hover { border-color: rgba(255,255,255,0.8); }
+  .ic-link::after { content: '→'; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--navy); }
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact .section-tag { color: var(--amber); }
+  .contact .section-h2 { color: var(--white); }
+  .contact .section-h2 em { color: var(--amber); }
+  .contact .section-lead { color: rgba(255,255,255,0.6); }
+  .contact-info { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .ci-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .ci-item:hover { background: rgba(255,255,255,0.09); border-color: rgba(245,158,11,0.4); }
+  .ci-icon { font-size: 1.2rem; }
+  .contact-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+  .form-row { margin-bottom: 1.2rem; }
+  .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    color: var(--white);
+    font-family: var(--ff-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--amber);
+    background: rgba(255,255,255,0.1);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%;
+    background: var(--amber);
+    color: var(--navy);
+    border: none;
+    border-radius: 100px;
+    padding: 0.9rem;
+    font-family: var(--ff-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: #FCD34D; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080F1F;
+    padding: 3rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--amber); }
+  .footer-copy { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--amber); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-inner, .involve-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-visual { height: 280px; }
+    .how-steps { grid-template-columns: 1fr 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">STEM<span>Dost</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#involve">Get Involved</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Student-Led Nonprofit</div>
+    <h1 class="hero-h1">Making STEM <em>approachable</em> for every student</h1>
+    <p class="hero-sub">We design hands-on learning packs — slideshows, videos, and mini experiments — so students truly understand concepts, not just memorize them.</p>
+    <div class="hero-btns">
+      <a href="#involve" class="btn-primary">Get Involved</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-label">Step Learning Model</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">510</div>
+        <div class="stat-label">Area Code · Bay Area</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Student Volunteers</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-card hc-1">
+        <div class="hc-emoji">🔬</div>
+        <div class="hc-title">Hands-On Learning</div>
+        <div class="hc-text">Every pack includes a mini experiment students can do themselves.</div>
+        <span class="hc-badge">Interactive</span>
+      </div>
+      <div class="hero-card hc-2">
+        <div class="hc-emoji">📦</div>
+        <div class="hc-title">Learning Packs</div>
+        <div class="hc-text">Slideshow + short video + experiment = real understanding.</div>
+        <span class="hc-badge">Custom Made</span>
+      </div>
+      <div class="hero-card hc-3">
+        <div class="hc-emoji">🌍</div>
+        <div class="hc-title">Inclusive</div>
+        <div class="hc-text">Adapted for every community & language.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-main">🧪</div>
+      <div class="about-img-accent">
+        <div class="big-num">✦</div>
+        <div class="big-label">Our<br>Vision</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">About STEMDost</span>
+      <h2 class="section-h2">Learning beyond <em>memorization</em></h2>
+      <p class="section-lead">At STEMdost, we envision a world where every student has access to STEM education that is approachable, engaging, and inspiring. We spark curiosity, build confidence, and empower the next generation of thinkers and innovators.</p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🎯</div>
+          <div>
+            <div class="pillar-title">Concept-First Approach</div>
+            <div class="pillar-text">We break down complex ideas into simple, visual, step-by-step learning experiences students actually retain.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🤝</div>
+          <div>
+            <div class="pillar-title">Community Partnership</div>
+            <div class="pillar-text">We collaborate with schools and community organizations to understand needs and continuously improve our materials.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌐</div>
+          <div>
+            <div class="pillar-title">Inclusive by Design</div>
+            <div class="pillar-text">Packs are adapted for language, accessibility, and community context — so no student is left behind.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <span class="section-tag">Our Process</span>
+    <h2 class="section-h2">How <em>STEMDost</em> works</h2>
+    <p class="section-lead">A four-step cycle from volunteer creation to student discovery — continuously improving with every iteration.</p>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon">✏️</div>
+        <div class="step-title">Create</div>
+        <div class="step-text">High school volunteers design interactive STEM learning packs — breaking concepts into simple, easy-to-follow steps with a slideshow, video, and hands-on experiment.</div>
+        <span class="step-badge badge-amber">Volunteer-Led</span>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon">🧲</div>
+        <div class="step-title">Learn by Doing</div>
+        <div class="step-text">Students use these packs to actively participate in experiments while following along. Hands-on experience creates deep understanding — not just memorization.</div>
+        <span class="step-badge badge-teal">Active Learning</span>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon">📊</div>
+        <div class="step-title">Improve</div>
+        <div class="step-text">We gather feedback from partner schools to understand what works and where we can do better — continuously refining our materials to better support students.</div>
+        <span class="step-badge badge-blue">Feedback Loop</span>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">04</div>
+        <div class="step-icon">🌍</div>
+        <div class="step-title">Customize</div>
+        <div class="step-text">Packs are adapted based on the needs of each community — including language and accessibility — so we can reach a wider range of students everywhere.</div>
+        <span class="step-badge badge-rose">Inclusive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="impact-inner">
+    <span class="section-tag">Our Impact</span>
+    <h2 class="section-h2">Making a <em>real difference</em></h2>
+    <p class="section-lead">Every learning pack we create brings science, technology, engineering, and math to life for students who deserve access to great education.</p>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="impact-icon">📚</div>
+        <div class="impact-num">4</div>
+        <div class="impact-label">Step Learning Model</div>
+        <div class="impact-text">A proven cycle of Create → Learn → Improve → Customize that ensures every student gets meaningful, accessible STEM content.</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🏫</div>
+        <div class="impact-num">Growing</div>
+        <div class="impact-label">Partner Schools</div>
+        <div class="impact-text">We partner with schools to deliver packs directly where students need them most, gathering feedback to make each iteration better.</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">💡</div>
+        <div class="impact-num">100%</div>
+        <div class="impact-label">Hands-On Learning</div>
+        <div class="impact-text">Every single pack we produce includes a practical mini-experiment — because we believe doing is the most powerful form of understanding.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section class="involve" id="involve">
+  <div class="involve-inner">
+    <span class="section-tag">Get Involved</span>
+    <h2 class="section-h2">Join the <em>movement</em></h2>
+    <p class="section-lead">Whether you're a student, educator, organization, or supporter — there's a place for you in the STEMDost community.</p>
+    <div class="involve-grid">
+      <div class="involve-card ic-volunteer reveal">
+        <div class="ic-icon">🙋</div>
+        <div class="ic-title">Volunteer with Us</div>
+        <div class="ic-text">Are you a high school or college student passionate about STEM? Join our team of volunteers to design learning packs and make a lasting difference.</div>
+        <a href="#contact" class="ic-link">Apply to volunteer</a>
+      </div>
+      <div class="involve-card ic-partner reveal">
+        <div class="ic-icon">🤝</div>
+        <div class="ic-title">Partner with Us</div>
+        <div class="ic-text">Schools, community centers, and organizations — partner with STEMDost to bring interactive STEM learning packs to your students and community.</div>
+        <a href="#contact" class="ic-link">Become a partner</a>
+      </div>
+      <div class="involve-card ic-donate reveal">
+        <div class="ic-icon">❤️</div>
+        <div class="ic-title">Support Our Mission</div>
+        <div class="ic-text">Your support helps us create more packs, reach more students, and expand into new communities. Every contribution counts toward a brighter future.</div>
+        <a href="#contact" class="ic-link">Get in touch</a>
+      </div>
+      <div class="involve-card ic-school reveal">
+        <div class="ic-icon">🏫</div>
+        <div class="ic-title">Request Learning Packs</div>
+        <div class="ic-text">Are you a teacher or administrator? Request customized STEM learning packs for your classroom — adapted to your students' language and needs.</div>
+        <a href="#contact" class="ic-link">Request packs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <span class="section-tag">Contact</span>
+      <h2 class="section-h2">Let's <em>connect</em></h2>
+      <p class="section-lead">Have questions? Want to volunteer, partner, or learn more about what we do? Reach out — we'd love to hear from you.</p>
+      <div class="contact-info">
+        <a href="tel:5104272871" class="ci-item">
+          <span class="ci-icon">📞</span>
+          510-427-2871
+        </a>
+        <a href="mailto:stemdost@gmail.com" class="ci-item">
+          <span class="ci-icon">✉️</span>
+          stemdost@gmail.com
+        </a>
+        <a href="#" class="ci-item">
+          <span class="ci-icon">📍</span>
+          Bay Area, California
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Alex Johnson">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@example.com">
+      </div>
+      <div class="form-row">
+        <label class="form-label">I'm interested in…</label>
+        <input type="text" class="form-input" placeholder="Volunteering / Partnering / Learning more">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell us a bit about yourself or your organization…"></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">STEM<span>Dost</span></div>
+  <div class="footer-copy">© 2025 STEMDost. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+    <a href="#involve">Get Involved</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id], .hero[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amber)' : '';
+    });
+  });
+
+  // Form submit feedback
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    this.textContent = '✓ Message sent!';
+    this.style.background = '#10B981';
+    setTimeout(() => { this.textContent = 'Send Message →'; this.style.background = ''; }, 3000);
+  });
+</script>
+</body>
+</html>
